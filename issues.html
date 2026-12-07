@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reported Issues | Fairfield Pothole Reporter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="issues-page">
+
+<header>
+    <nav>
+        <a href="index.html#about">About</a>
+        <a href="index.html">Home</a>
+        <a href="report.html">Report a Pothole</a>
+        <a href="issues.html" aria-current="page">Reported Issues</a>
+        <a href="map.html">Pothole Map</a>
+    </nav>
+</header>
+
+<main>
+    <section class="issues-section">
+        <h1>Reported Issues</h1>
+        <p>View potholes and damaged road surfaces reported near campus.</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Report ID</th>
+                        <th>Location</th>
+                        <th>Date</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="issueTable">
+                </tbody>
+            </table>
+        </div>
+
+        <p id="emptyMessage"></p>
+    </section>
+</main>
+
+<script>
+    const reports = JSON.parse(localStorage.getItem("reports")) || [];
+    const table = document.getElementById("issueTable");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    if (reports.length === 0) {
+        emptyMessage.textContent = "No reports have been submitted yet.";
+    }
+
+    reports.forEach(function(report, index) {
+        const row = document.createElement("tr");
+
+        const values = [
+            "PR-" + String(index + 1).padStart(3, "0"),
+            report.location,
+            report.date,
+            report.severity,
+            report.status
+        ];
+
+        values.forEach(function(value) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        table.appendChild(row);
+    });
+</script>
+
+</body>
+</html>
