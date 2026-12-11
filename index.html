@@ -1,15 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fairfield Pothole Reporter</title> <meta name="description" content="Fairfield Pothole Reporter helps residents and students report potholes and damaged road surfaces near campus.">
-<meta name="author" content="John Rodriguez">
-<meta name="keywords" content="Fairfield, potholes, road safety, report, sustainable communities">
+    <title>Fairfield Pothole Reporter</title>
+    <meta name="description" content="Fairfield Pothole Reporter helps residents and students report potholes and damaged road surfaces near campus.">
+    <meta name="author" content="John Rodriguez">
+    <meta name="keywords" content="Fairfield, potholes, road safety, report, sustainable communities">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A0%EF%B8%8F%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="home-page">
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header>
         <nav>
@@ -21,8 +24,8 @@
         </nav>
     </header>
 
-    <main>
-        <section class="hero" id="about">
+    <main id="main-content">
+        <section class="hero">
             <div class="hero-text">
                 <h1>Fairfield Pothole Reporter</h1>
                 <p>
@@ -63,8 +66,29 @@
             </div>
         </section>
 
-        
-                <section class="gallery">
+        <section class="about-section" id="about">
+            <div class="about-text">
+                <p class="eyebrow">About the project</p>
+                <h2>Safer roads for a more sustainable community</h2>
+                <p>
+                    Damaged roads put drivers, cyclists, and pedestrians at risk, and
+                    problems often go unreported because there is no simple way to
+                    share them. Fairfield Pothole Reporter gives residents and students
+                    one place to report road damage, review what has been reported,
+                    and see where problems are located.
+                </p>
+            </div>
+            <div class="about-goal">
+                <h3>Sustainable Development Goal 11</h3>
+                <p>
+                    This project supports the United Nations goal of making cities and
+                    communities inclusive, safe, resilient, and sustainable.
+                </p>
+                <a href="https://sdgs.un.org/goals/goal11" target="_blank" rel="noopener noreferrer">Read about SDG 11</a>
+            </div>
+        </section>
+
+        <section class="gallery">
             <h2>See the problem</h2>
             <p>Select a thumbnail to view the full-size image.</p>
             <div class="thumb-row">
@@ -73,12 +97,12 @@
                     <span>Cracked road surface</span>
                 </a>
                 <a href="pothole-warning.gif" target="_blank" rel="noopener noreferrer">
-                    <img src="pothole-warning.gif" alt="Animated pothole warning sign" width="160" height="110">
+                    <img class="thumb-gif" src="pothole-warning.gif" alt="Animated pothole warning sign" width="160" height="110">
                     <span>Pothole warning</span>
                 </a>
             </div>
         </section>
-        
+
         <div class="home-details">
             <section class="contact-section">
                 <h2>Contact us</h2>
@@ -95,6 +119,15 @@
             </section>
         </div>
     </main>
+
+    <footer class="site-footer">
+        <p>Fairfield Pothole Reporter &middot; CPSC 2304 Web Development final project</p>
+        <p>
+            <a href="mailto:john.rodriguez@fairfield.edu">Contact the team</a>
+            &middot;
+            <a href="https://sdgs.un.org/goals/goal11" target="_blank" rel="noopener noreferrer">UN SDG 11</a>
+        </p>
+    </footer>
 
 </body>
 </html>
