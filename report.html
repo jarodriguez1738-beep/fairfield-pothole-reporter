@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,40 +8,48 @@
 </head>
 <body class="report-page">
 
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header>
-    <nav>
-        <a href="index.html#about">About</a>
-        <a href="index.html">Home</a>
-        <a href="report.html" aria-current="page">Report a Pothole</a>
-        <a href="issues.html">Reported Issues</a>
-        <a href="map.html">Pothole Map</a>
-    </nav>
+<div class="wrap header-inner">
+<a class="brand" href="index.html">
+<span aria-hidden="true" class="brand-mark">⚠</span>
+                Fairfield Pothole Reporter
+            </a>
+<nav aria-label="Main navigation">
+<a href="index.html#about">About</a>
+<a href="index.html">Home</a>
+<a aria-current="page" href="report.html">Report a Pothole</a>
+<a href="issues.html">Reported Issues</a>
+<a href="map.html">Pothole Map</a>
+</nav>
+</div>
 </header>
 
-<main>
+<main id="main-content">
     <section class="report-section">
+        <p class="eyebrow">Road safety · Fairfield</p>
         <h1>Report an Issue</h1>
-        <p>Help improve road safety by reporting a pothole or damaged road surface.</p>
+        <p>Help improve road safety by reporting a pothole or damaged road surface. All fields except the image are required.</p>
 
         <form id="reportForm">
 
             <div class="form-fields">
                 <div class="form-group">
                     <label for="location">Location</label>
-                    <input type="text" id="location" required
+                    <input type="text" id="location" name="location" required
                         placeholder="Enter street or location">
                 </div>
 
                 <div class="form-group">
                     <label for="date">Date</label>
-                    <input type="date" id="date" required>
+                    <input type="date" id="date" name="date" required>
                 </div>
             </div>
 
             <div class="form-fields">
                 <div class="form-group">
                     <label for="severity">Severity</label>
-                    <select id="severity" required>
+                    <select id="severity" name="severity" required>
                         <option value="">Select severity</option>
                         <option>Low</option>
                         <option>Medium</option>
@@ -52,7 +59,7 @@
 
                 <div class="form-group">
                     <label for="description">Description</label>
-                    <input type="text" id="description" required
+                    <input type="text" id="description" name="description" required
                         placeholder="Describe the damage">
                 </div>
             </div>
@@ -60,37 +67,68 @@
             <div class="upload-area">
                 <label for="photo">Upload an Image (optional)</label>
                 <input type="file" id="photo" accept="image/*">
+                <p>Image selection is available for this prototype; photos are not saved.</p>
             </div>
 
-            <button type="submit">Submit Report</button>
+            <div class="form-actions">
+                <button class="primary-button" type="submit">Submit Report</button>
+                <a href="issues.html">View reported issues</a>
+            </div>
 
-            <p id="formMessage"></p>
+            <p id="formMessage" role="status" aria-live="polite"></p>
 
         </form>
     </section>
 </main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<div>
+<strong>Fairfield Pothole Reporter</strong>
+                CPSC 2304 Web Development final project
+            </div>
+<div class="footer-links">
+<a href="report.html">Report a Pothole</a>
+<a href="issues.html">Reported Issues</a>
+<a href="map.html">Pothole Map</a>
+<a href="mailto:john.rodriguez@fairfield.edu">Contact the team</a>
+<a href="https://sdgs.un.org/goals/goal11" rel="noopener noreferrer" target="_blank">UN SDG 11</a>
+</div>
+</div>
+</footer>
 
 <script>
     document.getElementById("reportForm").addEventListener("submit", function(event) {
         event.preventDefault();
 
         const report = {
-            location: document.getElementById("location").value,
+            location: document.getElementById("location").value.trim(),
             date: document.getElementById("date").value,
             severity: document.getElementById("severity").value,
-            description: document.getElementById("description").value,
+            description: document.getElementById("description").value.trim(),
             status: "Pending"
         };
 
-        const reports = JSON.parse(localStorage.getItem("reports")) || [];
+        const message = document.getElementById("formMessage");
+        message.classList.remove("error");
 
-        reports.push(report);
+        if (!report.location || !report.description) {
+            message.classList.add("error");
+            message.textContent = "Please enter a location and description.";
+            return;
+        }
 
-        localStorage.setItem("reports", JSON.stringify(reports));
+        try {
+            const reports = JSON.parse(localStorage.getItem("reports")) || [];
+            if (!Array.isArray(reports)) throw new Error("Invalid reports data");
+            reports.push(report);
+            localStorage.setItem("reports", JSON.stringify(reports));
+        } catch (error) {
+            message.classList.add("error");
+            message.textContent = "Your report could not be saved. Check your browser storage settings.";
+            return;
+        }
 
-        document.getElementById("formMessage").textContent =
-            "Your report has been submitted successfully!";
-
+        message.textContent = "Your report has been saved in this browser.";
         document.getElementById("reportForm").reset();
     });
 </script>
