@@ -48,35 +48,35 @@ nav {
     min-height: 72px;
     align-items: center;
     justify-content: flex-end;
-    gap: clamp(12px, 2.5vw, 32px);
+    gap: 6px;
     margin: 0 auto;
+    padding: 0 6px;
 }
 
 nav a {
     position: relative;
     display: inline-flex;
-    min-height: 44px;
+    min-height: 40px;
     align-items: center;
+    padding: 0 13px;
+    border-radius: 8px;
     color: var(--charcoal);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-nav a:hover,
-nav a[aria-current="page"] {
+nav a:hover {
+    background: #f8f6f6;
     color: var(--fairfield-red);
+    box-shadow: 0 2px 8px rgba(36, 36, 36, 0.07);
 }
 
-nav a[aria-current="page"]::after {
-    position: absolute;
-    right: 0;
-    bottom: 4px;
-    left: 0;
-    height: 2px;
+nav a[aria-current="page"] {
     background: var(--fairfield-red);
-    content: "";
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(200, 16, 46, 0.18);
 }
 
 main {
@@ -441,17 +441,14 @@ select:focus-visible {
         min-height: 64px;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 4px 18px;
+        gap: 4px;
         padding: 8px 0;
     }
 
     nav a {
-        min-height: 38px;
-        font-size: 14px;
-    }
-
-    nav a[aria-current="page"]::after {
-        bottom: 0;
+        min-height: 36px;
+        padding: 0 10px;
+        font-size: 13px;
     }
 
     main {
@@ -700,3 +697,266 @@ select:focus-visible {
         padding: 24px 20px;
     }
 }
+
+/* Map page */
+.map-page .map-section {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.map-page .map-page-head h1 {
+    margin-bottom: 10px;
+    font-size: clamp(32px, 4vw, 44px);
+    letter-spacing: -0.03em;
+}
+
+.map-page .map-page-head p,
+.map-page .map-toolbar p,
+.map-page .map-sidebar-text,
+.map-page .map-note,
+.map-page .map-status {
+    color: var(--muted);
+}
+
+.map-page .map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.map-page .map-card,
+.map-page .map-info-card {
+    border: 1px solid rgba(209, 211, 212, 0.8);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.map-page .map-card {
+    padding: 22px;
+}
+
+.map-page .map-toolbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.map-page .map-toolbar h2,
+.map-page .map-info-card h3 {
+    margin-bottom: 8px;
+}
+
+.map-page .map-action {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px;
+    border: 1px solid var(--fairfield-red);
+    border-radius: 7px;
+    background: var(--fairfield-red);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.map-page .map-action:hover {
+    transform: translateY(-1px);
+    background: #a90d27;
+    box-shadow: 0 6px 14px rgba(200, 16, 46, 0.2);
+}
+
+.map-page #potholeMap {
+    width: 100%;
+    height: 520px;
+    border: 1px solid rgba(209, 211, 212, 0.85);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.map-page .map-note {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.map-page .map-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.map-page .map-info-card {
+    padding: 22px;
+}
+
+.map-page .severity-key,
+.map-page .report-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+}
+
+.map-page .severity-key li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--charcoal);
+    font-weight: 600;
+}
+
+.map-page .severity-dot,
+.map-page .report-badge {
+    display: inline-flex;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.map-page .severity-dot.low {
+    background: #2e8b57;
+}
+
+.map-page .severity-dot.medium {
+    background: #f2a900;
+}
+
+.map-page .severity-dot.high {
+    background: #c8102e;
+}
+
+.map-page .report-list {
+    margin-top: 16px;
+}
+
+.map-page .report-list-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 15px;
+    border: 1px solid rgba(209, 211, 212, 0.85);
+    border-radius: 10px;
+    background: #fafafa;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.map-page .report-list-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(200, 16, 46, 0.5);
+    box-shadow: 0 6px 16px rgba(36, 36, 36, 0.06);
+}
+
+.map-page .report-list-item span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.map-page .report-list-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.map-page .report-source {
+    font-weight: 700;
+}
+
+.map-page .map-status {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .map-page .map-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .map-page .map-toolbar {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 700px) {
+    .map-page .map-card,
+    .map-page .map-info-card {
+        padding: 18px;
+    }
+
+    .map-page #potholeMap {
+        height: 420px;
+    }
+}
+
+/* MapLibre pothole pins */
+.map-page .pothole-pin {
+    width: 28px; height: 28px; border: 2px solid #fff; border-radius: 50%;
+    color: #fff; font-weight: 800; font-size: 17px; line-height: 24px;
+    text-align: center; cursor: pointer; box-shadow: 0 2px 6px #0005;
+}
+.map-page .maplibregl-popup-content { padding: 16px; max-width: 250px; }
+.map-page .maplibregl-popup-content p { margin-top: 5px; }
+
+
+/* Report and issues pages: shared homepage branding */
+.report-page .wrap, .issues-page .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+.report-page header, .issues-page header { padding: 0; }
+.report-page .header-inner, .issues-page .header-inner { display:flex; min-height:72px; align-items:center; justify-content:space-between; gap:24px; }
+.report-page .brand, .issues-page .brand { display:flex; align-items:center; gap:10px; font-size:18px; font-weight:700; color:var(--charcoal); text-decoration:none; white-space:nowrap; }
+.report-page .brand-mark, .issues-page .brand-mark { display:grid; width:34px; height:34px; place-items:center; border-radius:8px; background:var(--fairfield-red); color:white; font-size:18px; }
+.report-page nav, .issues-page nav { min-height:0; padding:6px; margin:0; border:1px solid #ece7e8; border-radius:12px; background:#f8f6f6; }
+.report-page main, .issues-page main { min-height:calc(100vh - 185px); padding-top:42px; padding-bottom:48px; }
+.report-page .report-section, .issues-page .issues-section { border-top:4px solid var(--fairfield-red); padding:32px 36px; }
+.report-page .report-section { max-width:980px; }
+.report-page .eyebrow, .issues-page .eyebrow { color:var(--fairfield-red); font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; margin:0 0 8px; }
+.report-page .report-section > p:not(.eyebrow) { margin-bottom:24px; }
+.report-page .form-fields { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:18px; }
+.report-page .form-group { min-width:0; gap:6px; }
+.report-page .form-group input, .report-page .form-group select { width:100%; }
+.report-page .upload-area { min-height:100px; align-items:flex-start; padding:16px 20px; gap:6px; margin-bottom:20px; }
+.report-page .upload-area p { font-size:13px; color:var(--muted); }
+.report-page .upload-area input { min-height:0; border:none; padding:2px 0; background:transparent; font-size:14px; }
+.report-page .upload-area input::file-selector-button { padding:7px 12px; border:1px solid var(--light-gray); border-radius:6px; background:white; color:var(--charcoal); font-weight:600; cursor:pointer; }
+.report-page .form-actions { display:flex; flex-wrap:wrap; align-items:center; gap:16px; }
+.report-page .form-actions a { color:var(--fairfield-red); font-weight:600; }
+.report-page #formMessage:empty, .issues-page #emptyMessage:empty { display:none; }
+.report-page #formMessage:not(:empty) { padding:10px 14px; background:#edf7ef; border-left:3px solid #287a46; border-radius:5px; }
+.report-page #formMessage.error { color:#a90d27; background:#fbe9ec; border-color:var(--fairfield-red); }
+.issues-page .issues-heading { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+.issues-page .issues-heading p:not(.eyebrow) { color:var(--muted); }
+.issues-page .primary-button { display:inline-flex; align-items:center; min-height:46px; border-radius:7px; background:var(--fairfield-red); color:white; font-weight:700; text-decoration:none; padding:0 18px; }
+.issues-page .primary-button:hover { background:#a90d27; }
+.issues-page .report-summary { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 16px; }
+.issues-page .summary-chip { border:1px solid #e3e4e5; border-radius:7px; background:#f6f6f6; padding:7px 12px; color:var(--charcoal); font-size:14px; font-weight:600; }
+.issues-page tbody tr:nth-child(even) { background:#fafafa; }
+.issues-page tbody tr:hover { background:#fff6f7; }
+.issues-page td:first-child { font-weight:700; color:var(--charcoal); white-space:nowrap; }
+.issues-page .tag { display:inline-block; border-radius:20px; padding:5px 11px; font-size:13px; font-weight:700; background:#efefef; color:#444; white-space:nowrap; }
+.issues-page .tag.low { color:#25663b; background:#e4f4e9; }
+.issues-page .tag.medium { color:#795000; background:#fff2cf; }
+.issues-page .tag.high { color:#a90d27; background:#fbe4e8; }
+.issues-page .storage-note { margin:18px 0 0; font-size:13px; }
+.issues-page #emptyMessage:not(:empty) { padding:14px; background:#f8f8f8; border-radius:7px; }
+.report-page .site-footer, .issues-page .site-footer { background:var(--charcoal); color:#ddd; }
+.report-page .footer-inner, .issues-page .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px 32px; padding-top:26px; padding-bottom:26px; font-size:14px; }
+.report-page .footer-inner strong, .issues-page .footer-inner strong { display:block; color:white; font-size:16px; }
+.report-page .footer-links, .issues-page .footer-links { display:flex; flex-wrap:wrap; gap:8px 24px; }
+.report-page .footer-links a, .issues-page .footer-links a { color:white; font-weight:600; text-decoration:none; }
+.report-page .footer-links a:hover, .issues-page .footer-links a:hover { text-decoration:underline; }
+@media(max-width:950px) {
+ .report-page .header-inner, .issues-page .header-inner { flex-direction:column; gap:6px; padding-top:10px; padding-bottom:8px; }
+}
+@media(max-width:700px) {
+ .report-page .wrap, .issues-page .wrap { padding-left:18px; padding-right:18px; }
+ .report-page .report-section, .issues-page .issues-section { padding:24px 18px; }
+ .report-page .form-fields { grid-template-columns:1fr; }
+ .report-page .brand, .issues-page .brand { font-size:16px; }
+}
+.report-page .report-section > .eyebrow { color:var(--fairfield-red); margin-bottom:8px; }
