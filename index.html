@@ -206,6 +206,9 @@
         .details .card { padding: 36px; }
         .details h2 { margin-bottom: 10px; font-size: 24px; }
         .details p { margin-bottom: 22px; color: var(--muted); }
+        .team-emails { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+        .team-emails a { color: var(--red); font-weight: 700; overflow-wrap: anywhere; }
+        .team-emails a:hover { color: var(--red-dark); }
 
         /* ---------- Footer ---------- */
         .site-footer { margin-top: 96px; background: var(--charcoal); color: rgba(255,255,255,.78); }
@@ -383,7 +386,11 @@
                     <div class="card">
                         <h2>Contact us</h2>
                         <p>Have questions or concerns? Send a message to the project team.</p>
-                        <a class="btn btn-primary" href="mailto:john.rodriguez@fairfield.edu">Email the project team</a>
+                        <div class="team-emails" aria-label="Project team email addresses">
+                            <a href="mailto:john.rodriguez@student.fairfield.edu">john.rodriguez@student.fairfield.edu</a>
+                            <a href="mailto:john.rosado@student.fairfield.edu">john.rosado@student.fairfield.edu</a>
+                            <a href="mailto:andiyam.bagagnan@student.fairfield.edu">andiyam.bagagnan@student.fairfield.edu</a>
+                        </div>
                     </div>
                     <div class="card">
                         <h2>Learn more</h2>
@@ -406,7 +413,9 @@
                 <a href="report.html">Report a Pothole</a>
                 <a href="issues.html">Reported Issues</a>
                 <a href="map.html">Pothole Map</a>
-                <a href="mailto:john.rodriguez@fairfield.edu">Contact the team</a>
+                <a href="mailto:john.rodriguez@student.fairfield.edu">John Rodriguez</a>
+                <a href="mailto:john.rosado@student.fairfield.edu">John Rosado</a>
+                <a href="mailto:andiyam.bagagnan@student.fairfield.edu">Andiyam Bagagnan</a>
                 <a href="https://sdgs.un.org/goals/goal11" target="_blank" rel="noopener noreferrer">UN SDG 11</a>
             </div>
         </div>
