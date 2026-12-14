@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,30 +8,47 @@
 </head>
 <body class="issues-page">
 
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header>
-    <nav>
-        <a href="index.html#about">About</a>
-        <a href="index.html">Home</a>
-        <a href="report.html">Report a Pothole</a>
-        <a href="issues.html" aria-current="page">Reported Issues</a>
-        <a href="map.html">Pothole Map</a>
-    </nav>
+<div class="wrap header-inner">
+<a class="brand" href="index.html">
+<span aria-hidden="true" class="brand-mark">⚠</span>
+                Fairfield Pothole Reporter
+            </a>
+<nav aria-label="Main navigation">
+<a href="index.html#about">About</a>
+<a href="index.html">Home</a>
+<a href="report.html">Report a Pothole</a>
+<a aria-current="page" href="issues.html">Reported Issues</a>
+<a href="map.html">Pothole Map</a>
+</nav>
+</div>
 </header>
 
-<main>
+<main id="main-content">
     <section class="issues-section">
-        <h1>Reported Issues</h1>
-        <p>View potholes and damaged road surfaces reported near campus.</p>
+        <div class="issues-heading">
+            <div>
+                <p class="eyebrow">Road safety · Fairfield</p>
+                <h1>Reported Issues</h1>
+                <p>View potholes and damaged road surfaces reported near campus.</p>
+            </div>
+            <a class="primary-button" href="report.html">+ Submit a report</a>
+        </div>
+        <div class="report-summary" aria-live="polite">
+            <span class="summary-chip" id="reportCount">0 reports</span>
+            <span class="summary-chip" id="pendingCount">0 pending</span>
+        </div>
 
         <div class="table-container">
-            <table>
+            <table aria-label="Locally saved pothole reports">
                 <thead>
                     <tr>
-                        <th>Report ID</th>
-                        <th>Location</th>
-                        <th>Date</th>
-                        <th>Severity</th>
-                        <th>Status</th>
+                        <th scope="col">Report ID</th>
+                        <th scope="col">Location</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Severity</th>
+                        <th scope="col">Status</th>
                     </tr>
                 </thead>
 
@@ -41,16 +57,46 @@
             </table>
         </div>
 
-        <p id="emptyMessage"></p>
+        <p id="emptyMessage" role="status"></p>
+        <p class="storage-note">Reports are saved in this browser only. Statuses are not updated by a public agency.</p>
     </section>
 </main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<div>
+<strong>Fairfield Pothole Reporter</strong>
+                CPSC 2304 Web Development final project
+            </div>
+<div class="footer-links">
+<a href="report.html">Report a Pothole</a>
+<a href="issues.html">Reported Issues</a>
+<a href="map.html">Pothole Map</a>
+<a href="mailto:john.rodriguez@fairfield.edu">Contact the team</a>
+<a href="https://sdgs.un.org/goals/goal11" rel="noopener noreferrer" target="_blank">UN SDG 11</a>
+</div>
+</div>
+</footer>
 
 <script>
-    const reports = JSON.parse(localStorage.getItem("reports")) || [];
+    let reports = [];
+    let storageError = false;
+    try {
+        const saved = JSON.parse(localStorage.getItem("reports"));
+        if (Array.isArray(saved)) reports = saved;
+    } catch (error) {
+        storageError = true;
+    }
     const table = document.getElementById("issueTable");
     const emptyMessage = document.getElementById("emptyMessage");
 
-    if (reports.length === 0) {
+    document.getElementById("reportCount").textContent =
+        reports.length + (reports.length === 1 ? " report" : " reports");
+    document.getElementById("pendingCount").textContent =
+        reports.filter(report => report.status === "Pending").length + " pending";
+
+    if (storageError) {
+        emptyMessage.textContent = "Saved reports could not be loaded from this browser.";
+    } else if (reports.length === 0) {
         emptyMessage.textContent = "No reports have been submitted yet.";
     }
 
@@ -65,9 +111,20 @@
             report.status
         ];
 
-        values.forEach(function(value) {
+        values.forEach(function(value, column) {
             const cell = document.createElement("td");
-            cell.textContent = value;
+            if (column === 3 || column === 4) {
+                const tag = document.createElement("span");
+                tag.className = "tag";
+                const type = String(value).toLowerCase();
+                if (["low", "medium", "high", "pending"].includes(type)) {
+                    tag.classList.add(type);
+                }
+                tag.textContent = value;
+                cell.appendChild(tag);
+            } else {
+                cell.textContent = value;
+            }
             row.appendChild(cell);
         });
 
