@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,38 +5,272 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pothole Map | Fairfield Pothole Reporter</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 </head>
-<body>
+<body class="map-page">
 
-    <header>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="report.html">Report a Pothole</a>
-            <a href="issues.html">Reported Issues</a>
-        </nav>
-    </header>
+<header>
+    <nav>
+        <a href="index.html#about">About</a>
+        <a href="index.html">Home</a>
+        <a href="report.html">Report a Pothole</a>
+        <a href="issues.html">Reported Issues</a>
+        <a href="map.html" aria-current="page">Pothole Map</a>
+    </nav>
+</header>
 
-    <main>
-        <section class="map-section">
+<main>
+    <section class="map-section">
+        <div class="map-page-head">
             <h1>Pothole Map</h1>
-            <p>View reported potholes and damaged road surfaces near campus.</p>
+            <p>Explore reported potholes and damaged road surfaces near Fairfield University and around town.</p>
+        </div>
 
-            <div class="map-placeholder">
-                <div class="road"></div>
+        <div class="map-layout">
+            <div class="map-card">
+                <div class="map-toolbar">
+                    <div>
+                        <h2>Interactive Road Issue Map</h2>
+                        <p>Student-submitted reports appear on the map and in the list beside it.</p>
+                    </div>
+                    <a class="map-action" href="report.html">Submit a New Report</a>
+                </div>
 
-                <span class="map-marker marker-one">!</span>
-                <span class="map-marker marker-two">!</span>
-                <span class="map-marker marker-three">!</span>
+                <div id="potholeMap" aria-label="Map showing reported potholes near Fairfield University"></div>
+                <p id="mapNotice" class="map-note" role="status">Loading interactive map…</p>
 
-                <div class="map-label">Map Preview</div>
+                <div class="map-note">
+                    <strong>Tip:</strong> Click a marker to see the location, severity, date, and description for each report.
+                </div>
             </div>
 
-            <div class="map-controls">
-                <button type="button">+</button>
-                <button type="button">−</button>
-            </div>
-        </section>
-    </main>
+            <aside class="map-sidebar">
+                <div class="map-info-card">
+                    <h3>Severity Key</h3>
+                    <ul class="severity-key">
+                        <li><span class="severity-dot low"></span> Low severity</li>
+                        <li><span class="severity-dot medium"></span> Medium severity</li>
+                        <li><span class="severity-dot high"></span> High severity</li>
+                    </ul>
+                </div>
+
+                <div class="map-info-card">
+                    <h3>Reported Locations</h3>
+                    <p class="map-sidebar-text">Reports saved through the form will appear here automatically.</p>
+                    <ul id="reportList" class="report-list"></ul>
+                    <p id="mapStatus" class="map-status"></p>
+                </div>
+            </aside>
+        </div>
+    </section>
+</main>
+
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script>
+    const campusCenter = [41.1599, -73.2576];
+
+    const fallbackReports = [
+        {
+            location: "North Benson Road near the main campus entrance",
+            date: "2026-12-05",
+            severity: "High",
+            description: "Large pothole affecting traffic entering campus.",
+            status: "Pending",
+            coords: [41.1598, -73.2570]
+        },
+        {
+            location: "Murray Street by the downtown train area",
+            date: "2026-12-03",
+            severity: "Medium",
+            description: "Cracked road surface and uneven pavement.",
+            status: "Pending",
+            coords: [41.1418, -73.2627]
+        },
+        {
+            location: "Round Hill Road near the university neighborhood",
+            date: "2026-12-01",
+            severity: "Low",
+            description: "Small pothole that should be monitored before it grows.",
+            status: "Pending",
+            coords: [41.1632, -73.2467]
+        }
+    ];
+
+    const severityColors = {
+        Low: "#2e8b57",
+        Medium: "#f2a900",
+        High: "#c8102e"
+    };
+
+    const reportList = document.getElementById("reportList");
+    const mapStatus = document.getElementById("mapStatus");
+    const mapNotice = document.getElementById("mapNotice");
+    const toLngLat = coords => [Number(coords[1]), Number(coords[0])];
+    let map = null;
+
+    try {
+        map = new maplibregl.Map({
+            container: "potholeMap",
+            style: "https://tiles.openfreemap.org/styles/liberty",
+            center: toLngLat(campusCenter),
+            zoom: 13,
+            maxZoom: 19
+        });
+        map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+        map.on("load", () => { mapNotice.hidden = true; });
+        setTimeout(() => {
+            if (!map.loaded()) {
+                mapNotice.textContent = "If the map is still blank, check your internet connection or open the site through a local web server.";
+            }
+        }, 15000);
+    } catch (error) {
+        mapNotice.textContent = "Map unavailable. Check your internet connection and browser WebGL support. You can still view reports below.";
+        console.error(error);
+    }
+
+    function addText(parent, tag, value, className) {
+        const element = document.createElement(tag);
+        element.textContent = value;
+        if (className) element.className = className;
+        parent.appendChild(element);
+        return element;
+    }
+
+    function createMarker(report, index, isFallback) {
+        const color = severityColors[report.severity] || "#c8102e";
+        const item = document.createElement("li");
+        item.className = "report-list-item";
+        const heading = document.createElement("div");
+        heading.className = "report-list-top";
+        const dot = document.createElement("span");
+        dot.className = "report-badge";
+        dot.style.backgroundColor = color;
+        heading.appendChild(dot);
+        addText(heading, "strong", report.location);
+        item.appendChild(heading);
+        addText(item, "span", (report.severity || "Unknown") + " severity");
+        addText(item, "span", report.date || "No date provided");
+        addText(item, "span", isFallback ? "Sample location (not a verified pothole)" : "Submitted report", "report-source");
+        reportList.appendChild(item);
+
+        if (!report.coords) {
+            addText(item, "span", "Location could not be pinned.");
+            return;
+        }
+        if (!map) return;
+
+        const popupContent = document.createElement("div");
+        addText(popupContent, "strong", report.location);
+        addText(popupContent, "p", "Severity: " + (report.severity || "Not provided"));
+        addText(popupContent, "p", "Date: " + (report.date || "Not provided"));
+        addText(popupContent, "p", "Status: " + (report.status || "Pending"));
+        if (report.description) addText(popupContent, "p", report.description);
+        if (isFallback) addText(popupContent, "p", "Example only; not a verified pothole.");
+        const pin = document.createElement("button");
+        pin.type = "button";
+        pin.className = "pothole-pin";
+        pin.style.backgroundColor = color;
+        pin.textContent = "!";
+        pin.setAttribute("aria-label", report.location + ", " + report.severity + " severity");
+        const marker = new maplibregl.Marker({ element: pin })
+            .setLngLat(toLngLat(report.coords))
+            .setPopup(new maplibregl.Popup({ offset: 16 }).setDOMContent(popupContent))
+            .addTo(map);
+
+        function focusReport() {
+            map.flyTo({ center: toLngLat(report.coords), zoom: 15 });
+            if (!marker.getPopup().isOpen()) marker.togglePopup();
+        }
+        item.tabIndex = 0;
+        item.setAttribute("role", "button");
+        item.addEventListener("click", focusReport);
+        item.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                focusReport();
+            }
+        });
+    }
+
+    async function geocodeLocation(locationText) {
+        const query = encodeURIComponent(`${locationText}, Fairfield, Connecticut`);
+        const endpoint = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${query}`;
+
+        const response = await fetch(endpoint, {
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Geocoding failed.");
+        }
+
+        const data = await response.json();
+
+        if (!data.length) {
+            return null;
+        }
+
+        return [Number(data[0].lat), Number(data[0].lon)];
+    }
+
+    async function loadMapReports() {
+        let savedReports = [];
+        try { savedReports = JSON.parse(localStorage.getItem("reports")) || []; } catch (error) { console.warn("Reports unavailable", error); }
+        const bounds = [];
+
+        if (savedReports.length === 0) {
+            fallbackReports.forEach(function (report, index) {
+                createMarker(report, index, true);
+                bounds.push(report.coords);
+            });
+
+            mapStatus.textContent = "No submitted reports yet, so sample pothole locations are being displayed.";
+        } else {
+            mapStatus.textContent = "Loading submitted reports onto the map...";
+
+            for (let index = 0; index < savedReports.length; index += 1) {
+                const report = savedReports[index];
+
+                try {
+                    let coords = report.coords;
+                    if (!coords) {
+                        if (index > 0) await new Promise(resolve => setTimeout(resolve, 1100));
+                        coords = await geocodeLocation(report.location);
+                    }
+
+                    if (!coords) {
+                        createMarker(report, index, false);
+                        continue;
+                    }
+
+                    report.coords = coords;
+                    createMarker(report, index, false);
+                    bounds.push(coords);
+                } catch (error) {
+                    console.error("Unable to map report:", report.location, error);
+                    createMarker(report, index, false);
+                }
+            }
+
+            if (bounds.length === 0) {
+                mapStatus.textContent = "Reports were found, but their locations could not be pinned automatically. Try using clearer street names or landmarks.";
+            } else {
+                mapStatus.textContent = `${bounds.length} of ${savedReports.length} submitted report(s) pinned on the map.`;
+                localStorage.setItem("reports", JSON.stringify(savedReports));
+            }
+        }
+
+        if (map && bounds.length > 0) {
+            const area = new maplibregl.LngLatBounds();
+            bounds.forEach(coords => area.extend(toLngLat(coords)));
+            map.fitBounds(area, { padding: 50, maxZoom: 15, duration: 0 });
+        }
+    }
+
+    loadMapReports();
+</script>
 
 </body>
 </html>
